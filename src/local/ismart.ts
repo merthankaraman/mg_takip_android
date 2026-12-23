@@ -18,6 +18,7 @@ import {
   type LocalIsmartAccount,
 } from './store';
 import { effectiveVehicleTrim, getPollState, getSettings, isDemoVin, savePollState } from './repo';
+import { assertSecondaryIsmartAccount, MainIsmartAccountError } from './ismart-account';
 
 export interface IsmartConnectInput {
   username: string;
@@ -138,8 +139,10 @@ export async function probeIsmart(
   try {
     await client.login();
     const vehicles = await client.listVehicles();
+    assertSecondaryIsmartAccount(vehicles);
     return { vehicles, latencyMs: Date.now() - started };
   } catch (error) {
+    if (error instanceof MainIsmartAccountError) throw error;
     throw new Error(describeError(error));
   }
 }
@@ -178,6 +181,7 @@ export async function connectIsmart(input: IsmartConnectInput): Promise<{
   } catch (error) {
     throw new Error(describeError(error));
   }
+  assertSecondaryIsmartAccount(vehicles);
   const existing = getLocalState().vehicles;
   const rows = vehicleRowsFrom(existing, vehicles);
   await setLocalSecret('ismart_password', input.password);
@@ -227,6 +231,7 @@ export async function refreshIsmartVehicles(): Promise<VehicleRow[]> {
   const client = makeIsmartClient(account);
   if (!client.hasToken) await client.login();
   const list = await client.listVehicles();
+  assertSecondaryIsmartAccount(list);
   const rows = vehicleRowsFrom(getLocalState().vehicles, list);
   saveVehicles(rows);
   return rows;
@@ -277,6 +282,7 @@ export async function pollLocalNow(): Promise<{ ok: boolean; error?: string; pol
       if (!getLocalState().vehicles.length) {
         try {
           const list = await client.listVehicles();
+          assertSecondaryIsmartAccount(list);
           saveVehicles(vehicleRowsFrom([], list));
         } catch {
           // First status poll below reports the useful error.
@@ -290,6 +296,7 @@ export async function pollLocalNow(): Promise<{ ok: boolean; error?: string; pol
     if (vehicles.length === 0) {
       try {
         const list = await client.listVehicles();
+        assertSecondaryIsmartAccount(list);
         const rows = vehicleRowsFrom(getLocalState().vehicles, list);
         saveVehicles(rows);
       } catch (error) {

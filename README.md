@@ -79,6 +79,9 @@ Uygulama açıldığında üç seçenek vardır:
    iSmart şifresiyle devam edilir. Veriler yalnızca telefonda saklanır; sunucuya hesap veya
    telemetri gönderilmez.
 
+> **Not:** Araç sahibinin ana iSmart hesabı bağlanamaz. Lütfen iSmart uygulamasında aracı
+> paylaştığınız **ikinci kullanıcı** hesabını kullanın.
+
 ### Telefon-yerel mod nasıl kullanılır?
 
 1. Giriş ekranının altındaki **Yerel devam et** butonuna basın.

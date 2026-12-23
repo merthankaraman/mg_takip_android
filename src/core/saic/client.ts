@@ -40,6 +40,9 @@ export interface VinInfo {
   colorName?: string | null;
   series?: string | null;
   name?: string | null;
+  /** false = owned by the signed-in main account, true = shared secondary account. */
+  isSubaccount?: boolean | null;
+  subAccountList?: unknown[] | null;
   vehicleModelConfiguration?: { itemCode?: string; itemName?: string; itemValue?: string }[] | null;
   modelConfigurationJsonStr?: string | null;
 }
