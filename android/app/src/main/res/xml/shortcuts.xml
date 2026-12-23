@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <capability android:name="actions.intent.OPEN_APP_FEATURE">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.mgtakip.app"
+            android:targetClass="com.mgtakip.app.MainActivity">
+            <parameter
+                android:name="feature"
+                android:key="feature"
+                android:required="true" />
+        </intent>
+    </capability>
+
+    <shortcut
+        android:shortcutId="voice_charge_level"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_charge_level"
+        android:shortcutLongLabel="@string/shortcut_charge_level">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="mgtakip://voice?command=charge_level"
+            android:targetPackage="com.mgtakip.app"
+            android:targetClass="com.mgtakip.app.MainActivity" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="voice_charging_status"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_charging_status"
+        android:shortcutLongLabel="@string/shortcut_charging_status">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="mgtakip://voice?command=charging_status"
+            android:targetPackage="com.mgtakip.app"
+            android:targetClass="com.mgtakip.app.MainActivity" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="voice_climate_on"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_climate_on"
+        android:shortcutLongLabel="@string/shortcut_climate_on">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="mgtakip://voice?command=climate_on"
+            android:targetPackage="com.mgtakip.app"
+            android:targetClass="com.mgtakip.app.MainActivity" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="voice_seat_heat_on"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_seat_heat_on"
+        android:shortcutLongLabel="@string/shortcut_seat_heat_on">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="mgtakip://voice?command=seat_heat_on"
+            android:targetPackage="com.mgtakip.app"
+            android:targetClass="com.mgtakip.app.MainActivity" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="voice_quick_action"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_quick_action"
+        android:shortcutLongLabel="@string/shortcut_quick_action">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="mgtakip://voice?command=quick_action"
+            android:targetPackage="com.mgtakip.app"
+            android:targetClass="com.mgtakip.app.MainActivity" />
+    </shortcut>
+</shortcuts>

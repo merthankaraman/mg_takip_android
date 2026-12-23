@@ -1,0 +1,31 @@
+{
+  "name": "mgtakip-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MG Takip Android kabuğu (Capacitor + Google Play Billing)",
+  "scripts": {
+    "dev:web": "vite",
+    "typecheck": "tsc --noEmit",
+    "build:web": "vite build",
+    "cap:sync": "vite build && cap sync android",
+    "cap:open": "cap open android",
+    "android:debug": "cd android && gradlew.bat assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "crypto-js": "^4.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "@types/crypto-js": "^4.2.2",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "latest",
+    "javascript-obfuscator": "^5.12.1",
+    "typescript": "^5.9.0",
+    "vite": "latest"
+  }
+}

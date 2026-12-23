@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MG Takip</string>
+    <string name="title_activity_main">MG Takip</string>
+    <string name="package_name">com.mgtakip.app</string>
+    <string name="custom_url_scheme">com.mgtakip.app</string>
+    <string name="widget_label">MG Takip Araç Widget\'ı</string>
+    <string name="widget_description">Araç durumu ve hızlı kontroller: kilit, klima ve şarj.</string>
+    <string name="shortcut_charge_level">Şarjım ne kadar?</string>
+    <string name="shortcut_charging_status">Şarj oluyor mu?</string>
+    <string name="shortcut_climate_on">Klima aç</string>
+    <string name="shortcut_seat_heat_on">Koltuk ısıtma aç</string>
+    <string name="shortcut_quick_action">Hızlı eylemi çalıştır</string>
+</resources>
